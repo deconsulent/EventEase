@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventEase - Modern Event Management</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">⚡</span> EventEase
+        </div>
+        <nav class="nav-links">
+            <a href="#dashboard" class="nav-link" id="nav-dashboard">Dashboard</a>
+            <a href="#attendance" class="nav-link" id="nav-attendance">Attendance</a>
+            <div id="session-container" class="session-info">
+                <!-- Session info injected here -->
+            </div>
+        </nav>
+    </header>
+
+    <main class="container" id="app">
+        <!-- Dashboard View -->
+        <section id="view-dashboard" class="view">
+            <div class="hero">
+                <h1>Manage Your Events <span class="gradient-text">Easily</span></h1>
+                <p>Track attendance, manage registration forms, and bind dynamic event data in real-time.</p>
+            </div>
+
+            <!-- Two-Way Data Binding Playground -->
+            <div class="playground-section">
+                <h2>Event Creator & Dynamic Preview</h2>
+                <p class="section-desc">Edit fields below to see the Event Card update instantly using two-way data binding.</p>
+                
+                <div class="playground-layout">
+                    <!-- Event Form Inputs -->
+                    <div class="card form-card">
+                        <h3>Edit Event Details</h3>
+                        <div class="form-group">
+                            <label for="event-title-input">Event Title</label>
+                            <input type="text" id="event-title-input" placeholder="e.g., Tech Innovators Summit">
+                        </div>
+                        <div class="form-group">
+                            <label for="event-date-input">Event Date</label>
+                            <input type="date" id="event-date-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="event-desc-input">Description</label>
+                            <textarea id="event-desc-input" rows="3" placeholder="Describe the event..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-banner-input">Banner URL</label>
+                            <input type="text" id="event-banner-input" placeholder="Image URL">
+                        </div>
+                    </div>
+
+                    <!-- Event Preview Card -->
+                    <div class="card event-preview-card">
+                        <div class="card-banner" id="event-preview-banner" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800');"></div>
+                        <div class="card-content">
+                            <span class="badge" id="event-preview-date">Oct 15, 2026</span>
+                            <h3 id="event-preview-title">Interactive Event Card</h3>
+                            <p id="event-preview-desc">This description dynamically updates as you type in the editor form on the left side of this panel.</p>
+                            <div class="card-footer">
+                                <a href="#register" class="btn btn-primary">Register Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register View -->
+        <section id="view-register" class="view hidden">
+            <div class="form-container">
+                <div class="card registration-card">
+                    <h2>Event Registration</h2>
+                    <p>Register below for <strong id="register-event-name">Interactive Event Card</strong></p>
+                    
+                    <form id="registration-form" novalidate>
+                        <div class="form-group">
+                            <label for="reg-name">Full Name</label>
+                            <input type="text" id="reg-name" required placeholder="John Doe">
+                            <span class="error-msg" id="err-name"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-email">Email Address</label>
+                            <input type="email" id="reg-email" required placeholder="john@example.com">
+                            <span class="error-msg" id="err-email"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-tickets">Number of Tickets (Max 5)</label>
+                            <input type="number" id="reg-tickets" min="1" max="5" value="1">
+                            <span class="error-msg" id="err-tickets"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-full">Confirm Registration</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Attendance View -->
+        <section id="view-attendance" class="view hidden">
+            <div class="attendance-container">
+                <h2>Attendance Tracker</h2>
+                <p class="section-desc">Manage registered attendees and track live check-ins.</p>
+
+                <!-- Statistics Bar -->
+                <div class="stats-grid">
+                    <div class="card stat-card">
+                        <h3>Registered</h3>
+                        <p id="stat-registered">0</p>
+                    </div>
+                    <div class="card stat-card">
+                        <h3>Present</h3>
+                        <p id="stat-present">0</p>
+                    </div>
+                    <div class="card stat-card">
+                        <h3>Attendance Rate</h3>
+                        <div class="progress-container">
+                            <span id="stat-rate">0%</span>
+                            <div class="progress-bar-bg">
+                                <div id="progress-fill" class="progress-bar-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card list-card">
+                    <div class="list-header">
+                        <h3>Attendee List</h3>
+                        <button class="btn btn-secondary btn-sm" id="btn-add-mock">Add Mock Attendee</button>
+                    </div>
+                    <table class="attendee-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Tickets</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendee-list-body">
+                            <!-- Attendee rows dynamically loaded -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error 404 View -->
+        <section id="view-404" class="view hidden">
+            <div class="error-view">
+                <span class="error-icon">⚠️</span>
+                <h1>Page Not Found</h1>
+                <p>The routing system could not locate the requested section. Please return to the dashboard.</p>
+                <a href="#dashboard" class="btn btn-primary">Back to Dashboard</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 EventEase App. Built with Microsoft Copilot.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
